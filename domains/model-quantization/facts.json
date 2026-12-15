@@ -1,0 +1,29 @@
+{
+  "adapter": "QADAPT-1",
+  "version": "1.1",
+  "domain": "MODEL-QUANTIZATION",
+  "illustrative": true,
+  "facts": [
+    {"domain":"MODEL-QUANTIZATION","subject":"QuantizedModel","predicate":"numerical_fidelity","value":"Maximum absolute error measured against reference inference","source":"illustrative specification; no validation run supplied","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"QuantizedModel","predicate":"functional_correctness","value":"Preservation of intended output behavior across representative workloads","source":"illustrative specification; no validation run supplied","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"quantization_method","predicate":"representation","value":"INT8, INT4, or another reduced-precision representation","source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"calibration_dataset","predicate":"identity","value":"Dataset identity and cryptographic hash should be recorded","source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"reference_output","predicate":"origin","value":"Output from the identified reference model and runtime","source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"quantized_output","predicate":"origin","value":"Output from the identified quantized model and runtime","source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"error_measurement","predicate":"metrics","value":["absolute deviation","relative deviation"],"source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"acceptance_status","predicate":"values","value":["pass","fail","insufficient_evidence"],"source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"model_provenance","predicate":"required_fields","value":["source repository","checkpoint hash","model version","runtime version"],"source":"illustrative specification","confidence":"high"},
+    {"domain":"MODEL-QUANTIZATION","subject":"validation_pipeline","predicate":"distinction","value":"Numerical fidelity and functional correctness are separate acceptance dimensions","source":"illustrative specification","confidence":"high"}
+  ],
+  "negations": [
+    {"domain":"MODEL-QUANTIZATION","subject":"quantization_validation","not":[
+      "Low numerical error does not prove functional equivalence",
+      "Successful calibration does not prove robustness",
+      "A matching model name does not establish identical provenance",
+      "Successful model loading does not establish acceptance",
+      "Outputs within a predefined numerical tolerance do not establish functional correctness"
+    ]}
+  ],
+  "conflicts": [],
+  "stripped_params": []
+}
