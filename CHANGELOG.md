@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- LEGAL-EXHIBITS illustrative domain: 11-factor weighted triage rubric, exhibit record schema, legal gate checklist, and scorer.
 - MODEL-QUANTIZATION illustrative domain seed.
 - Formal QADAPT-1 adapter specification and documentation index.
 - Domain registration guide, contributor guidance, and security reporting policy.
@@ -14,7 +15,7 @@
 - Existing MPC-ZKP/PQC separation and explicit SHARED bridge constraints are retained.
 
 ### Scope note
-MODEL-QUANTIZATION is illustrative only. It is not part of the VEILPOOL × QuProtect R3 evidence base and does not represent an executed model-validation run.
+MODEL-QUANTIZATION and LEGAL-EXHIBITS are illustrative only. Legal weights are uncalibrated design defaults and do not establish admissibility, truth, credibility, or case merit. No legal corpus or empirical validation is supplied.
 
 ## [1.0.0] — Initial cross-domain package
 - VEILPOOL (MPC-ZKP), QuProtect R3 (PQC), and explicit SHARED bridge.

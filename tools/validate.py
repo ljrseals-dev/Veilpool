@@ -42,6 +42,18 @@ REQUIRED_NEGATIONS = [
         "Successful model loading does not establish acceptance",
         "Outputs within a predefined numerical tolerance do not establish functional correctness",
     }),
+    ("LEGAL-EXHIBITS", "exhibit_weighting", {
+        "A numerical triage index is not a probability that an exhibit is admissible",
+        "A high rubric score does not prove that a factual assertion is true",
+        "A low or missing score does not establish that evidence is irrelevant or inadmissible",
+        "The rubric does not determine hearsay exceptions, authentication, privilege, or any jurisdiction-specific rule",
+        "A document hash establishes byte identity only, not authorship, accuracy, completeness, or truth",
+        "A machine-generated summary is not a substitute for the underlying exhibit",
+        "A citation to an exhibit does not establish that the cited passage supports the proposition",
+        "Absence of a record in the supplied corpus does not prove that the event did not occur",
+        "Weights are design defaults and are not empirically calibrated or legally validated",
+        "Training on rubric outputs must not convert analyst judgments into ground-truth legal labels",
+    }),
 ]
 SHARED_ALLOWED = {"evidence_separation", "provenance", "failure_handling",
                   "policy_traceability", "component_correlation"}
@@ -124,7 +136,8 @@ def check_negations(negations, label: str, domains: set[str]):
     for index, item in enumerate(negations):
         if not isinstance(item, dict) or set(item) != {"domain", "subject", "not"}:
             die(f"{label} negation[{index}] has invalid structure")
-        if item["domain"] not in domains or not isinstance(item["subject"], str):
+        if (item["domain"] not in domains or not isinstance(item["subject"], str)
+                or not item["subject"].strip()):
             die(f"{label} negation[{index}] has invalid domain/subject")
         if not isinstance(item["not"], list) or not item["not"] or not all(
             isinstance(x, str) and x.strip() for x in item["not"]
@@ -144,6 +157,8 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
         die(f"{label}: seed must declare one registered extension domain")
     if path.parent.name != declared.lower().replace("_", "-"):
         die(f"{label}: directory name does not match declared domain")
+    if declared in {"MODEL-QUANTIZATION", "LEGAL-EXHIBITS"} and doc.get("illustrative") is not True:
+        die(f"{label}: {declared} seed must declare illustrative: true")
     if doc.get("illustrative") is True and declared != "MODEL-QUANTIZATION":
         print(f"NOTE: {label} is an illustrative domain")
     facts = doc.get("facts")
@@ -156,6 +171,11 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
     seen = check_negations(doc.get("negations"), label, domains)
     if not any(domain == declared for domain, _ in seen):
         die(f"{label}: no negations for domain {declared}")
+    for required_domain, subject, required_assertions in REQUIRED_NEGATIONS:
+        if required_domain == declared:
+            missing = required_assertions - seen[(declared, subject)]
+            if missing:
+                die(f"{label}: missing mandatory negations for {subject}: {sorted(missing)}")
     if not isinstance(doc.get("conflicts", []), list) or not isinstance(doc.get("stripped_params", []), list):
         die(f"{label}: conflicts and stripped_params must be arrays")
     check_tracking_urls(doc, label)
@@ -255,9 +275,25 @@ def main() -> None:
         die("risk register must retain coverage for the original domains")
     if not isinstance(risk.get("assurance_matrix"), list):
         die("risk register must include an assurance matrix")
+    legal_weights = read_json(ROOT / "domains/legal-exhibits/weights.json")
+    legal_factors = legal_weights.get("factors", [])
+    if not isinstance(legal_factors, list) or len(legal_factors) != 11:
+        die("LEGAL-EXHIBITS weights must define exactly 11 factors")
+    if any(not isinstance(item, dict) or isinstance(item.get("weight"), bool)
+           or not isinstance(item.get("weight"), int) or item["weight"] <= 0
+           for item in legal_factors):
+        die("LEGAL-EXHIBITS factor weights must be positive integers")
+    if sum(item["weight"] for item in legal_factors) != 100:
+        die("LEGAL-EXHIBITS factor weights must total 100")
+    factor_ids = [item.get("id") for item in legal_factors]
+    if len(set(factor_ids)) != len(factor_ids) or any(not isinstance(x, str) or not x for x in factor_ids):
+        die("LEGAL-EXHIBITS factor IDs must be unique non-empty strings")
+    if legal_weights.get("status") != "illustrative_unvalidated":
+        die("LEGAL-EXHIBITS weights must remain marked illustrative_unvalidated")
     boundary = manifest.get("evidence_boundary", "")
-    if "MODEL-QUANTIZATION" in discovered and "illustrative" not in boundary.lower():
-        die("evidence manifest must identify MODEL-QUANTIZATION as illustrative")
+    for domain in {"MODEL-QUANTIZATION", "LEGAL-EXHIBITS"} & discovered:
+        if domain not in boundary or "illustrative" not in boundary.lower():
+            die(f"evidence manifest must identify {domain} as illustrative")
     print(f"OK: evidence manifest and risk register present")
     print(f"OK: R6: {medium_low} medium/low core facts require hedging in derivative prose")
     print("NOTE: factual truth, prose hedging, source-ingestion completeness, and semantic attribution require human review.")

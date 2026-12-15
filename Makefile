@@ -18,7 +18,7 @@ render: ## Render Markdown artifacts
 	$(PYTHON) render.py --out $(BUILD)
 
 lint: ## Compile-check Python sources
-	$(PYTHON) -m py_compile tools/validate.py render.py veilpool_qadapt.py release.py
+	$(PYTHON) -m py_compile tools/validate.py tools/score_exhibit.py render.py veilpool_qadapt.py release.py
 
 clean: ## Remove generated artifacts and caches
 	rm -rf $(BUILD) __pycache__ .pytest_cache tests/__pycache__ tools/__pycache__

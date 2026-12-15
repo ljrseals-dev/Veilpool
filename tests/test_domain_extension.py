@@ -105,6 +105,20 @@ class DomainExtensionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("no negations for domain", result.stderr)
 
+    def test_model_quantization_seed_must_be_marked_illustrative(self):
+        def remove_marker(seed):
+            seed.pop("illustrative", None)
+        result = self.run_mutated_validator(mutate_seed=remove_marker)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("must declare illustrative: true", result.stderr)
+
+    def test_negation_subject_must_be_non_empty(self):
+        def empty_subject(seed):
+            seed["negations"][0]["subject"] = "  "
+        result = self.run_mutated_validator(mutate_seed=empty_subject)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid domain/subject", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

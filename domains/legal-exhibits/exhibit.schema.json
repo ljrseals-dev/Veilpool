@@ -1,0 +1,29 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://qadapt.local/schema/legal-exhibit-record-0.1.json",
+  "title":"VEILPOOL Legal Exhibit Assessment Record",
+  "type":"object","additionalProperties":false,
+  "required":["exhibit_id","jurisdiction","proposition_id","exhibit_type","source_reference","factor_scores","legal_gate_status","evaluator","rubric_version"],
+  "properties":{
+    "exhibit_id":{"type":"string","minLength":1},
+    "case_reference":{"type":["string","null"]},
+    "jurisdiction":{"type":"string","minLength":1},
+    "procedural_posture":{"type":["string","null"]},
+    "proposition_id":{"type":"string","minLength":1},
+    "exhibit_type":{"enum":["documentary","business_record","public_record","email_or_message","digital_file_or_log","audio_or_video","photograph","physical_object","testimony_or_deposition","expert_report_or_data","demonstrative_or_summary","other"]},
+    "description":{"type":["string","null"]},
+    "source_reference":{"type":"string","minLength":1,"description":"Stable locator to the original exhibit or controlled evidence store; never replace with an AI summary."},
+    "source_hash":{"type":["string","null"],"pattern":"^([a-fA-F0-9]{64})?$"},
+    "provenance":{"type":"object","additionalProperties":false,"properties":{
+      "creator_or_originator":{"type":["string","null"]},"custodian":{"type":["string","null"]},"acquisition_method":{"type":["string","null"]},"acquisition_datetime":{"type":["string","null"],"format":"date-time"},"original_or_copy":{"enum":["original","duplicate","copy","unknown"]},"transformation_history":{"type":"array","items":{"type":"string"}}
+    }},
+    "factor_scores":{"type":"object","additionalProperties":false,"required":["relevance_to_proposition","authenticity_support","provenance_chain","integrity_and_technical_preservation","completeness_and_context","temporal_specificity","directness_of_support","independent_corroboration","source_reliability_basis","reproducibility_and_reviewability","contrary_evidence_accounting"],"properties":{
+      "relevance_to_proposition":{"type":["integer","null"],"minimum":0,"maximum":4},"authenticity_support":{"type":["integer","null"],"minimum":0,"maximum":4},"provenance_chain":{"type":["integer","null"],"minimum":0,"maximum":4},"integrity_and_technical_preservation":{"type":["integer","null"],"minimum":0,"maximum":4},"completeness_and_context":{"type":["integer","null"],"minimum":0,"maximum":4},"temporal_specificity":{"type":["integer","null"],"minimum":0,"maximum":4},"directness_of_support":{"type":["integer","null"],"minimum":0,"maximum":4},"independent_corroboration":{"type":["integer","null"],"minimum":0,"maximum":4},"source_reliability_basis":{"type":["integer","null"],"minimum":0,"maximum":4},"reproducibility_and_reviewability":{"type":["integer","null"],"minimum":0,"maximum":4},"contrary_evidence_accounting":{"type":["integer","null"],"minimum":0,"maximum":4}
+    }},
+    "legal_gate_status":{"type":"object","description":"Attorney-entered status only; never auto-inferred from the triage index.","additionalProperties":{"enum":["not_reviewed","issue_identified","foundation_documented","not_applicable","requires_counsel_review"]}},
+    "evaluator":{"type":"object","additionalProperties":false,"required":["reviewer_id","reviewed_at"],"properties":{"reviewer_id":{"type":"string","minLength":1},"reviewed_at":{"type":"string","format":"date-time"},"notes_reference":{"type":["string","null"]}}},
+    "rubric_version":{"const":"0.1.0"},
+    "contrary_material_references":{"type":"array","items":{"type":"string"}},
+    "review_notes":{"type":["string","null"]}
+  }
+}
