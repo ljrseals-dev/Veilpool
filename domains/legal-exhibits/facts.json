@@ -1,0 +1,27 @@
+{
+  "adapter":"QADAPT-1","version":"1.1","domain":"LEGAL-EXHIBITS","illustrative":true,
+  "facts":[
+    {"domain":"LEGAL-EXHIBITS","subject":"ExhibitRecord","predicate":"identity_fields","value":["exhibit_id","case_reference","jurisdiction","proposition_id","exhibit_type","description"],"source":"illustrative legal-exhibit domain specification; no case file supplied","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"ExhibitRecord","predicate":"provenance_fields","value":["creator_or_originator","custodian","acquisition_method","acquisition_datetime","original_or_copy","cryptographic_hash_when_applicable","transformation_history"],"source":"illustrative legal-exhibit domain specification; no case file supplied","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"ExhibitRecord","predicate":"foundation_flags","value":["authentication","hearsay_or_exception","best_evidence_or_duplicate","chain_of_custody","privilege_or_work_product","relevance","unfair_prejudice_or_confusion","expert_foundation","privacy_or_sealing","jurisdiction_specific_rule"],"source":"illustrative checklist; applicability requires counsel review","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"ExhibitRecord","predicate":"evidence_types","value":["documentary","business_record","public_record","email_or_message","digital_file_or_log","audio_or_video","photograph","physical_object","testimony_or_deposition","expert_report_or_data","demonstrative_or_summary"],"source":"illustrative classification taxonomy; categories may overlap","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"WeightRubric","predicate":"factor_count","value":11,"source":"illustrative rubric design; weights are uncalibrated defaults","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"WeightRubric","predicate":"weight_total","value":100,"source":"illustrative rubric design; weights are uncalibrated defaults","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"WeightRubric","predicate":"score_scale","value":"0 to 4, with null for unknown or not assessed","source":"illustrative rubric design","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"WeightRubric","predicate":"output_semantics","value":"Descriptive triage index with coverage; not admissibility, truth probability, or legal merit","source":"mandatory scope limitation in illustrative rubric","confidence":"high"},
+    {"domain":"LEGAL-EXHIBITS","subject":"Evaluation","predicate":"required_review","value":["attorney review","source citation","contrary evidence review","jurisdiction and procedural posture check"],"source":"illustrative governance specification","confidence":"high"}
+  ],
+  "negations":[{"domain":"LEGAL-EXHIBITS","subject":"exhibit_weighting","not":[
+    "A numerical triage index is not a probability that an exhibit is admissible",
+    "A high rubric score does not prove that a factual assertion is true",
+    "A low or missing score does not establish that evidence is irrelevant or inadmissible",
+    "The rubric does not determine hearsay exceptions, authentication, privilege, or any jurisdiction-specific rule",
+    "A document hash establishes byte identity only, not authorship, accuracy, completeness, or truth",
+    "A machine-generated summary is not a substitute for the underlying exhibit",
+    "A citation to an exhibit does not establish that the cited passage supports the proposition",
+    "Absence of a record in the supplied corpus does not prove that the event did not occur",
+    "Weights are design defaults and are not empirically calibrated or legally validated",
+    "Training on rubric outputs must not convert analyst judgments into ground-truth legal labels"
+  ]}],
+  "conflicts":[],"stripped_params":[]
+}
