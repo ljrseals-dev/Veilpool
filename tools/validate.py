@@ -46,7 +46,7 @@ REQUIRED_NEGATIONS = [
 SHARED_ALLOWED = {"evidence_separation", "provenance", "failure_handling",
                   "policy_traceability", "component_correlation"}
 FORBIDDEN = {
-    "PQC": [r"\\bQKD\\b", r"quantum hardware", r"data.at.rest protection",
+    "PQC": [r"\bQKD\b", r"quantum hardware", r"data.at.rest protection",
             r"application rewrites?", r"new hardware requirements",
             r"discovery point tool", r"endpoint detection", r"storage encryption"],
     "MPC-ZKP": [r"trustless relayers?", r"guaranteed fairness",
@@ -85,7 +85,7 @@ def walk_strings(value):
 
 def check_tracking_urls(value, label: str) -> None:
     for candidate in walk_strings(value):
-        for url in re.findall(r"https?://[^\\s\\])}>,]+", candidate):
+        for url in re.findall(r"https?://[^\s\])}>,]+", candidate):
             bad = [key for key, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True)
                    if key in TRACKING_EXACT or key.startswith(TRACKING_PREFIXES)]
             if bad:
@@ -117,7 +117,7 @@ def check_fact(fact, index: int, label: str, domains: set[str]) -> None:
             die(f"{label} fact[{index}] contains prohibited claim matching {pattern!r}")
 
 
-def check_negations(negations, label: str, domains: set[str]) -> None:
+def check_negations(negations, label: str, domains: set[str]):
     if not isinstance(negations, list):
         die(f"{label}: negations must be an array")
     seen = defaultdict(set)
