@@ -162,6 +162,30 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
     return len(facts), {declared}
 
 
+
+def derive_conflicts(facts: list[dict]) -> list[dict]:
+    grouped = defaultdict(list)
+    for fact in facts:
+        grouped[(fact["domain"], fact["subject"], fact["predicate"])].append(fact)
+    conflicts = []
+    for (domain, subject, predicate), records in sorted(grouped.items()):
+        unique = {}
+        for fact in records:
+            key = json.dumps(fact["value"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+            unique.setdefault(key, fact)
+        if len(unique) > 1:
+            conflicts.append({
+                "domain": domain,
+                "subject": subject,
+                "predicate": predicate,
+                "claims": [
+                    {"domain": item["domain"], "value": item["value"],
+                     "source": item["source"], "confidence": item["confidence"]}
+                    for item in unique.values()
+                ],
+            })
+    return conflicts
+
 def main() -> None:
     schema = read_json(ROOT / "adapter.schema.json")
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
@@ -193,6 +217,8 @@ def main() -> None:
         die("facts.json: facts and conflicts must be arrays")
     for index, fact in enumerate(facts):
         check_fact(fact, index, "facts.json", domains)
+    if facts_doc["conflicts"] != derive_conflicts(facts):
+        die("R7 conflicts do not match detected same-domain subject/predicate disagreements")
     core_domains = {fact["domain"] for fact in facts}
     core_negations = check_negations(neg_doc["negations"], "negations.json", domains)
     if facts_doc.get("negations") != neg_doc["negations"]:
