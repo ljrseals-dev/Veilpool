@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SEMVER = re.compile(r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$")
+SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 
 
 def main() -> int:
@@ -28,9 +28,9 @@ def main() -> int:
         return 1
     manifest["version"] = args.version
     changelog = changelog_path.read_text(encoding="utf-8")
-    entry = f"## [{args.version}] — release\\n\\n### Changed\\n- Package release version set to {args.version}.\\n\\n"
+    entry = f"## [{args.version}] — release\n\n### Changed\n- Package release version set to {args.version}.\n\n"
     if "## [Unreleased]" in changelog:
-        changelog = changelog.replace("## [Unreleased]", "## [Unreleased]\\n\\n" + entry, 1)
+        changelog = changelog.replace("## [Unreleased]", "## [Unreleased]\n\n" + entry, 1)
     else:
         changelog = entry + changelog
     print(f"PACKAGE-MANIFEST.json: {old} -> {args.version}")
@@ -39,7 +39,7 @@ def main() -> int:
         print("DRY RUN: no files changed")
         return 0
     tmp_manifest = manifest_path.with_suffix(".json.tmp")
-    tmp_manifest.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+    tmp_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     tmp_manifest.replace(manifest_path)
     tmp_changelog = changelog_path.with_suffix(".md.tmp")
     tmp_changelog.write_text(changelog, encoding="utf-8")
