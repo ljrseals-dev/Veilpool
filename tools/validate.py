@@ -124,7 +124,8 @@ def check_negations(negations, label: str, domains: set[str]):
     for index, item in enumerate(negations):
         if not isinstance(item, dict) or set(item) != {"domain", "subject", "not"}:
             die(f"{label} negation[{index}] has invalid structure")
-        if item["domain"] not in domains or not isinstance(item["subject"], str):
+        if (item["domain"] not in domains or not isinstance(item["subject"], str)
+                or not item["subject"].strip()):
             die(f"{label} negation[{index}] has invalid domain/subject")
         if not isinstance(item["not"], list) or not item["not"] or not all(
             isinstance(x, str) and x.strip() for x in item["not"]
@@ -144,6 +145,8 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
         die(f"{label}: seed must declare one registered extension domain")
     if path.parent.name != declared.lower().replace("_", "-"):
         die(f"{label}: directory name does not match declared domain")
+    if declared == "MODEL-QUANTIZATION" and doc.get("illustrative") is not True:
+        die(f"{label}: MODEL-QUANTIZATION seed must declare illustrative: true")
     if doc.get("illustrative") is True and declared != "MODEL-QUANTIZATION":
         print(f"NOTE: {label} is an illustrative domain")
     facts = doc.get("facts")
