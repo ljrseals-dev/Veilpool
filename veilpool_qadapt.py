@@ -66,11 +66,12 @@ def markdown(doc):
             if neg["domain"] == domain:
                 lines.append(f"- **{neg['subject']} — mandatory exclusions:** " + "; ".join(neg["not"]))
         lines.append("")
-    lines.extend(["## Threat-model seam", "",
-        "- **PQC:** network cryptographic inventory, policy distribution, algorithm negotiation, migration continuity, and orchestration risks.",
-        "- **MPC-ZKP:** order-intent leakage, selective-abort behavior, input consistency, relayer concentration, wallet-state visibility, and proof/circuit assurance.",
-        "- These models remain orthogonal; neither domain's controls establish the other's security properties.", "",
-        "## Conflicts", ""])
+    if doc["scope"] == "CROSS-DOMAIN":
+        lines.extend(["## Threat-model seam", "",
+            "- **PQC:** network cryptographic inventory, policy distribution, algorithm negotiation, migration continuity, and orchestration risks.",
+            "- **MPC-ZKP:** order-intent leakage, selective-abort behavior, input consistency, relayer concentration, wallet-state visibility, and proof/circuit assurance.",
+            "- These models remain orthogonal; neither domain's controls establish the other's security properties.", ""])
+    lines.extend(["## Conflicts", ""])
     lines.append("None detected in this scoped ledger." if not doc["conflicts"] else "Competing claims are preserved; no automatic resolution is applied.")
     if doc["conflicts"]:
         lines.extend(["", "~~~json", json.dumps(doc["conflicts"], indent=2, ensure_ascii=False), "~~~"])
@@ -89,7 +90,8 @@ def main():
     if args.audit:
         print(json.dumps({k: doc[k] for k in ("adapter", "scope", "canonical_source_url", "stripped_params", "conflicts")}, indent=2))
     elif args.json:
-        print(json.dumps(doc, indent=2, ensure_ascii=False))
+        payload = {key: doc[key] for key in ("adapter", "version", "facts", "negations", "conflicts", "stripped_params")}
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
     else:
         print(markdown(doc), end="")
 
