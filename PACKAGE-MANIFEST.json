@@ -1,12 +1,17 @@
 {
   "package": "qadapt-veilpool-quprotect",
-  "version": "1.0",
+  "version": "1.1.0",
   "adapter": "QADAPT-1",
+  "schema_version": "1.1",
   "scope": "CROSS-DOMAIN",
-  "artifacts": ["README.md", "adapter.schema.json", "facts.json", "negations.json", "threat-model.md", "integration-architecture.md", "evidence-manifest.json", "risk-register.json", "render.py", "veilpool_qadapt.py", "docs/MASTER-PROMPT.md", "tools/validate.py", "tests/test_qadapt.py", ".github/workflows/ci.yml", ".gitignore", "LICENSE"],
+  "domains": ["PQC", "MPC-ZKP", "SHARED", "MODEL-QUANTIZATION"],
+  "illustrative_domains": ["MODEL-QUANTIZATION"],
+  "artifacts": ["README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", "Makefile", "PACKAGE-MANIFEST.json", "adapter.schema.json", "facts.json", "negations.json", "threat-model.md", "integration-architecture.md", "evidence-manifest.json", "risk-register.json", "render.py", "release.py", "veilpool_qadapt.py", "docs/README.md", "docs/adapter-spec.md", "docs/MASTER-PROMPT.md", "domains/README.md", "domains/model-quantization/facts.json", "tools/validate.py", "tests/test_qadapt.py", "tests/test_domain_extension.py", ".github/workflows/ci.yml", ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/domain-request.md", ".github/ISSUE_TEMPLATE/bug-report.md"],
   "fact_count": 31,
+  "domain_seed_fact_count": {"MODEL-QUANTIZATION": 10},
   "risk_count": 13,
   "python_runtime": "3.11+",
-  "dependencies": "Python standard library only",
+  "dependencies": "Python standard library only for runtime and tests",
+  "evidence_boundary": "Source material is the input dataset, not independently verified audit evidence. MODEL-QUANTIZATION is illustrative only and contains no executed validation results.",
   "implementation_status": "Specification and deterministic reporting tools only; no protocol implementation, software integration, deployment, independent security testing, or production interoperability claimed."
 }
