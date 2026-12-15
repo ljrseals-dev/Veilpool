@@ -14,9 +14,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["subject", "predicate", "claims"],
+        "required": ["domain", "subject", "predicate", "claims"],
         "additionalProperties": false,
         "properties": {
+          "domain": {"enum": ["PQC", "MPC-ZKP", "SHARED", "MODEL-QUANTIZATION"]},
           "subject": {"type": "string", "minLength": 1},
           "predicate": {"type": "string", "minLength": 1},
           "claims": {
