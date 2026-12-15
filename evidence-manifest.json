@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0",
-  "generated_by": "QADAPT-1 / 1.0",
+  "generated_by": "QADAPT-1 / 1.1",
   "scope": "CROSS-DOMAIN",
-  "evidence_boundary": "Source material is the input dataset, not independently verified audit evidence.",
+  "evidence_boundary": "Source material is the input dataset, not independently verified audit evidence. MODEL-QUANTIZATION is illustrative only and is not part of the VEILPOOL × QuProtect R3 evidence base.",
   "attribution": {
     "MPC-ZKP_architecture": "supplied VEILPOOL source description",
     "MPC-ZKP_security_findings": "September 2026 arXiv findings, as described in supplied source",
