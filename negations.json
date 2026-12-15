@@ -1,0 +1,52 @@
+{
+  "adapter": "QADAPT-1",
+  "version": "1.0",
+  "negations": [
+    {
+      "domain": "MPC-ZKP",
+      "subject": "VEILPOOL",
+      "not": [
+        "Cryptographic correctness does not imply fairness",
+        "Relayers must not be described as trustless",
+        "On-chain anonymity must not be claimed without qualification",
+        "Commitment privacy must not be equated with complete operational privacy"
+      ]
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayers",
+      "not": [
+        "Do NOT custody assets; hold VIEW access to wallet state.",
+        "Do NOT custody assets; hold VIEW access to wallet state",
+        "Relayers reportedly possess plaintext wallet state in practice"
+      ]
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "not": [
+        "IS NOT: QKD; discovery point tool; application rewrite; data-at-rest encryption; new hardware.",
+        "QKD",
+        "quantum hardware",
+        "data-at-rest protection",
+        "application rewrites",
+        "new hardware requirements",
+        "discovery point tool",
+        "endpoint detection",
+        "storage encryption"
+      ]
+    },
+    {
+      "domain": "SHARED",
+      "subject": "cross-domain_assurance",
+      "not": [
+        "PQC migration does not fix MPC fairness",
+        "SNARK verification does not establish post-quantum security",
+        "A CBOM does not establish transaction confidentiality",
+        "MPC privacy does not establish network transport security",
+        "Network-layer encryption does not eliminate relayer plaintext exposure",
+        "Algorithm negotiation does not establish cryptographic correctness of application-level proofs"
+      ]
+    }
+  ]
+}

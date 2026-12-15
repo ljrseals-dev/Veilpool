@@ -1,0 +1,29 @@
+{
+  "register_version": "1.0",
+  "note": "Derived risks and proposed controls, not additional claims about existing product capabilities.",
+  "risks": [
+    {"id":"VP-01","domain":"MPC-ZKP","risk":"Selective-abort information leakage","priority":"Critical","response":"Adversarial abort testing"},
+    {"id":"VP-02","domain":"MPC-ZKP","risk":"Invalid commitment griefing","priority":"Critical","response":"Input-consistency enforcement"},
+    {"id":"VP-03","domain":"MPC-ZKP","risk":"Plaintext relayer exposure","priority":"Critical","response":"Confidentiality boundary assessment"},
+    {"id":"VP-04","domain":"MPC-ZKP","risk":"Relayer concentration","priority":"High","response":"Decentralization and liveness assessment"},
+    {"id":"VP-05","domain":"MPC-ZKP","risk":"Circuit constraint defects","priority":"High","response":"Independent circuit verification"},
+    {"id":"QP-01","domain":"PQC","risk":"Incomplete cryptographic inventory","priority":"High","response":"Discovery coverage validation"},
+    {"id":"QP-02","domain":"PQC","risk":"Downgrade during migration","priority":"Critical","response":"Negotiation policy testing"},
+    {"id":"QP-03","domain":"PQC","risk":"Orchestrator compromise","priority":"Critical","response":"Administrative integrity controls"},
+    {"id":"QP-04","domain":"PQC","risk":"CBOM inventory drift","priority":"High","response":"Continuous reconciliation"},
+    {"id":"QP-05","domain":"PQC","risk":"Peer incompatibility","priority":"High","response":"Compatibility and rollback testing"},
+    {"id":"BR-01","domain":"SHARED","risk":"Incorrect cross-domain assurance claims","priority":"High","response":"Separate evidence namespaces"},
+    {"id":"BR-02","domain":"SHARED","risk":"Missing component provenance","priority":"High","response":"Versioned evidence records"},
+    {"id":"BR-03","domain":"SHARED","risk":"Policy scope confusion","priority":"High","response":"Explicit domain-specific policy boundaries"}
+  ],
+  "assurance_matrix": [
+    {"property":"Confidentiality","MPC-ZKP":"Intended transaction privacy; operational leakage concerns","PQC":"Network cryptographic protection"},
+    {"property":"Integrity","MPC-ZKP":"MPC and proof validation","PQC":"Cryptographic protocol and policy enforcement"},
+    {"property":"Fairness","MPC-ZKP":"Not guaranteed by MPC-with-abort","PQC":"Not an asserted product guarantee"},
+    {"property":"Availability","MPC-ZKP":"Abort, relayer, and wallet-liveness concerns","PQC":"Negotiation and orchestration continuity"},
+    {"property":"Crypto-agility","MPC-ZKP":"Not established by supplied source","PQC":"Core product objective"},
+    {"property":"Auditability","MPC-ZKP":"Proof, circuit, and protocol evidence","PQC":"CBOM and migration reporting"},
+    {"property":"Post-quantum security","MPC-ZKP":"Not established by supplied source","PQC":"PQC migration is the product objective"},
+    {"property":"Data-at-rest protection","MPC-ZKP":"Not established by supplied source","PQC":"Explicitly outside product scope"}
+  ]
+}

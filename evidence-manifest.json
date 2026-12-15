@@ -1,0 +1,27 @@
+{
+  "manifest_version": "1.0",
+  "generated_by": "QADAPT-1 / 1.0",
+  "scope": "CROSS-DOMAIN",
+  "evidence_boundary": "Source material is the input dataset, not independently verified audit evidence.",
+  "attribution": {
+    "MPC-ZKP_architecture": "supplied VEILPOOL source description",
+    "MPC-ZKP_security_findings": "September 2026 arXiv findings, as described in supplied source",
+    "MPC-ZKP_circuit_findings": "zkSecurity 2024 audit, as described in supplied source",
+    "PQC_capabilities": "supplied QuProtect R3 source description",
+    "standards": "NIST, CycloneDX, and relevant standards authorities"
+  },
+  "items": [
+    {"evidence":"VEILPOOL primary architecture documentation","status":"not_independently_verified"},
+    {"evidence":"September 2026 arXiv research","status":"source_description_supplied","note":"paper not independently inspected"},
+    {"evidence":"zkSecurity 2024 audit","status":"source_description_supplied","note":"report not independently inspected"},
+    {"evidence":"QuProtect R3 technical documentation","status":"source_description_supplied","note":"not independently inspected"},
+    {"evidence":"NIST standards","status":"named_references_supplied"},
+    {"evidence":"CycloneDX CBOM compatibility","status":"requires_implementation_validation"},
+    {"evidence":"Cross-domain integration","status":"proposed_architecture_only"},
+    {"evidence":"Independent penetration testing","status":"not_performed"},
+    {"evidence":"Production interoperability","status":"not_demonstrated"},
+    {"evidence":"Compliance certification","status":"not_established"}
+  ],
+  "evidence_rule": "A reported finding is not automatically a reproduced vulnerability. A vendor capability is not automatically an independently demonstrated security guarantee.",
+  "implementation_status": "Specification only; no software integration, deployment, or security testing claimed."
+}

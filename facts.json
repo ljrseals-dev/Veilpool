@@ -1,0 +1,326 @@
+{
+  "adapter": "QADAPT-1",
+  "version": "1.0",
+  "facts": [
+    {
+      "domain": "MPC-ZKP",
+      "subject": "VEILPOOL",
+      "predicate": "execution_model",
+      "value": "On-chain MPC-based dark pool and DEX for anonymous midpoint crossing",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "matching",
+      "predicate": "computation",
+      "value": "Two-party secure MPC",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "matching",
+      "predicate": "validity_proof",
+      "value": "Collaborative SNARKs",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "wallets",
+      "predicate": "on_chain_representation",
+      "value": "Cryptographic commitments through commit-reveal",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayers",
+      "predicate": "responsibilities",
+      "value": "Manage wallets, execute MPC matching, generate ZK proofs",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayers",
+      "predicate": "asset_custody",
+      "value": "Do not custody assets",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayers",
+      "predicate": "wallet_visibility",
+      "value": "Hold VIEW access; reportedly possess plaintext wallet state in practice",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "VEILPOOL",
+      "predicate": "deployment_networks",
+      "value": [
+        "Arbitrum",
+        "Base"
+      ],
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "VEILPOOL",
+      "predicate": "cumulative_volume",
+      "value": "$340M+ reported, September 2024 through April 2026",
+      "source": "Source A",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "MPC_with_abort",
+      "predicate": "security_guarantee",
+      "value": "Correctness does not guarantee fairness",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "discovery_layer",
+      "predicate": "information_leakage",
+      "value": "Trading intent may be exposed",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "selective_abort",
+      "predicate": "attack_impact",
+      "value": "May enable reconstruction of counterparty order history",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "input_consistency",
+      "predicate": "validation_gap",
+      "value": "Missing checks may permit invalid state commitments to grief honest wallets",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayer_topology",
+      "predicate": "traffic_concentration",
+      "value": "88% of traffic reportedly passes through a few relayers",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "P2P_network",
+      "predicate": "sustainability",
+      "value": "Four nodes reportedly sustain P2P",
+      "source": "arXiv September 2026 findings (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "zkSecurity_audit",
+      "predicate": "circuit_findings",
+      "value": [
+        "Unsafe Euclidean division constraints",
+        "Repeated-value Poseidon sponge squeezing",
+        "PRNG lacks backward security",
+        "Fiat-Shamir challenge does not absorb VKey"
+      ],
+      "source": "zkSecurity 2024 (as supplied)",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "predicate": "platform_purpose",
+      "value": "Software-only full-stack cryptographic agility",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "Recon",
+      "predicate": "function",
+      "value": "Discover and inventory cryptography, ranked by exposure",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "Resilience",
+      "predicate": "function",
+      "value": "Policy-driven remediation without application code changes",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "Reporting",
+      "predicate": "function",
+      "value": "CycloneDX CBOM reporting",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "Orchestrator",
+      "predicate": "policy_distribution",
+      "value": "Administrative policies are distributed to scoped encryptors",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "encryptors",
+      "predicate": "algorithm_negotiation",
+      "value": "Renegotiate using a new algorithm while traffic continues",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "predicate": "architecture",
+      "value": "Software-only, centrally orchestrated network-layer service mesh",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "predicate": "migration_duration",
+      "value": "2–12 months claimed versus 3–10 years for rip-and-replace",
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "predicate": "algorithm_references",
+      "value": [
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "predicate": "standards_and_framework_references",
+      "value": [
+        "NIST FIPS 203",
+        "NIST FIPS 204",
+        "CycloneDX CBOM",
+        "CNSA 2.0",
+        "FIPS 140-3",
+        "FedRAMP",
+        "IL6",
+        "mTLS",
+        "NIST CSWP 39-upd1"
+      ],
+      "source": "Source B",
+      "confidence": "medium"
+    },
+    {
+      "domain": "SHARED",
+      "subject": "program_scope",
+      "predicate": "evidence_separation",
+      "value": "A unified registry may correlate infrastructure components but must not merge MPC-ZKP and PQC security claims",
+      "source": "derived: explicit QADAPT-1 bridge",
+      "confidence": "high"
+    },
+    {
+      "domain": "SHARED",
+      "subject": "program_scope",
+      "predicate": "provenance",
+      "value": "Both domains benefit from provenance-linked evidence records while retaining separate assessment namespaces",
+      "source": "derived: explicit QADAPT-1 bridge",
+      "confidence": "high"
+    },
+    {
+      "domain": "SHARED",
+      "subject": "program_scope",
+      "predicate": "failure_handling",
+      "value": "Both domains require domain-specific failure handling beyond primitive-level correctness",
+      "source": "derived: explicit QADAPT-1 bridge",
+      "confidence": "high"
+    },
+    {
+      "domain": "SHARED",
+      "subject": "program_scope",
+      "predicate": "policy_traceability",
+      "value": "A governance layer can record policy scope and enforcement evidence without equating the policies",
+      "source": "derived: explicit QADAPT-1 bridge",
+      "confidence": "high"
+    },
+    {
+      "domain": "SHARED",
+      "subject": "program_scope",
+      "predicate": "component_correlation",
+      "value": "A common infrastructure identity may link separate MPC and transport-cryptography records",
+      "source": "derived: explicit QADAPT-1 bridge",
+      "confidence": "high"
+    }
+  ],
+  "negations": [
+    {
+      "domain": "MPC-ZKP",
+      "subject": "VEILPOOL",
+      "not": [
+        "Cryptographic correctness does not imply fairness",
+        "Relayers must not be described as trustless",
+        "On-chain anonymity must not be claimed without qualification",
+        "Commitment privacy must not be equated with complete operational privacy"
+      ]
+    },
+    {
+      "domain": "MPC-ZKP",
+      "subject": "relayers",
+      "not": [
+        "Do NOT custody assets; hold VIEW access to wallet state.",
+        "Do NOT custody assets; hold VIEW access to wallet state",
+        "Relayers reportedly possess plaintext wallet state in practice"
+      ]
+    },
+    {
+      "domain": "PQC",
+      "subject": "QuProtect_R3",
+      "not": [
+        "IS NOT: QKD; discovery point tool; application rewrite; data-at-rest encryption; new hardware.",
+        "QKD",
+        "quantum hardware",
+        "data-at-rest protection",
+        "application rewrites",
+        "new hardware requirements",
+        "discovery point tool",
+        "endpoint detection",
+        "storage encryption"
+      ]
+    },
+    {
+      "domain": "SHARED",
+      "subject": "cross-domain_assurance",
+      "not": [
+        "PQC migration does not fix MPC fairness",
+        "SNARK verification does not establish post-quantum security",
+        "A CBOM does not establish transaction confidentiality",
+        "MPC privacy does not establish network transport security",
+        "Network-layer encryption does not eliminate relayer plaintext exposure",
+        "Algorithm negotiation does not establish cryptographic correctness of application-level proofs"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "stripped_params": []
+}

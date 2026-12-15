@@ -1,0 +1,30 @@
+name: qadapt-validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate QADAPT-1 package
+        run: python tools/validate.py
+      - name: Render Markdown artifacts
+        run: python render.py --out build
+      - name: Upload rendered artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qadapt-rendered
+          path: build/

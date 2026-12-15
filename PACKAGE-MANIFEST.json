@@ -1,0 +1,10 @@
+{
+  "package": "qadapt-veilpool-quprotect",
+  "version": "1.0",
+  "adapter": "QADAPT-1",
+  "scope": "CROSS-DOMAIN",
+  "artifacts": ["README.md", "adapter.schema.json", "facts.json", "negations.json", "threat-model.md", "integration-architecture.md", "evidence-manifest.json", "risk-register.json", "render.py", "tools/validate.py", ".github/workflows/ci.yml", ".gitignore", "LICENSE"],
+  "fact_count": 31,
+  "risk_count": 13,
+  "implementation_status": "Specification only; no software integration, deployment, independent security testing, or production interoperability claimed."
+}
