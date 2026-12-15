@@ -21,7 +21,7 @@ class LegalExhibitTests(unittest.TestCase):
         result = score_exhibit.score(record)
         self.assertEqual(result["triage_index"], 100.0)
         self.assertEqual(result["coverage_percent"], 100)
-        self.assertIn("not an admissibility probability", result["interpretation"])
+        self.assertIn("Not an admissibility probability", result["interpretation"])
 
     def test_unknown_factors_reduce_coverage_not_score(self):
         record = {"factor_scores":{key:(4 if i < 3 else None)
