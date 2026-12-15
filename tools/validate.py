@@ -42,6 +42,25 @@ REQUIRED_NEGATIONS = [
         "Successful model loading does not establish acceptance",
         "Outputs within a predefined numerical tolerance do not establish functional correctness",
     }),
+    ("LEGAL-EXHIBITS", "exhibit_weighting", {
+        "A numerical triage index is not a probability that an exhibit is admissible",
+        "A high rubric score does not prove that a factual assertion is true",
+        "A low or missing score does not establish that evidence is irrelevant or inadmissible",
+        "The rubric does not determine hearsay exceptions, authentication, privilege, or any jurisdiction-specific rule",
+        "A document hash establishes byte identity only, not authorship, accuracy, completeness, or truth",
+        "A machine-generated summary is not a substitute for the underlying exhibit",
+        "A citation to an exhibit does not establish that the cited passage supports the proposition",
+        "Absence of a record in the supplied corpus does not prove that the event did not occur",
+        "Weights are design defaults and are not empirically calibrated or legally validated",
+        "Training on rubric outputs must not convert analyst judgments into ground-truth legal labels",
+    }),
+    ("MODEL-QUANTIZATION", "quantization_validation", {
+        "Low numerical error does not prove functional equivalence",
+        "Successful calibration does not prove robustness",
+        "A matching model name does not establish identical provenance",
+        "Successful model loading does not establish acceptance",
+        "Outputs within a predefined numerical tolerance do not establish functional correctness",
+    }),
 ]
 SHARED_ALLOWED = {"evidence_separation", "provenance", "failure_handling",
                   "policy_traceability", "component_correlation"}
@@ -145,8 +164,8 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
         die(f"{label}: seed must declare one registered extension domain")
     if path.parent.name != declared.lower().replace("_", "-"):
         die(f"{label}: directory name does not match declared domain")
-    if declared == "MODEL-QUANTIZATION" and doc.get("illustrative") is not True:
-        die(f"{label}: MODEL-QUANTIZATION seed must declare illustrative: true")
+    if declared in {"MODEL-QUANTIZATION", "LEGAL-EXHIBITS"} and doc.get("illustrative") is not True:
+        die(f"{label}: {declared} seed must declare illustrative: true")
     if doc.get("illustrative") is True and declared != "MODEL-QUANTIZATION":
         print(f"NOTE: {label} is an illustrative domain")
     facts = doc.get("facts")
@@ -258,9 +277,21 @@ def main() -> None:
         die("risk register must retain coverage for the original domains")
     if not isinstance(risk.get("assurance_matrix"), list):
         die("risk register must include an assurance matrix")
+    legal_weights = read_json(ROOT / "domains/legal-exhibits/weights.json")
+    legal_factors = legal_weights.get("factors", [])
+    if len(legal_factors) != 11 or sum(
+        item.get("weight", 0) for item in legal_factors if isinstance(item, dict)
+    ) != 100:
+        die("LEGAL-EXHIBITS weights must define 11 factors totaling 100")
+    factor_ids = [item.get("id") for item in legal_factors if isinstance(item, dict)]
+    if len(set(factor_ids)) != len(factor_ids) or any(not isinstance(x, str) or not x for x in factor_ids):
+        die("LEGAL-EXHIBITS factor IDs must be unique non-empty strings")
+    if legal_weights.get("status") != "illustrative_unvalidated":
+        die("LEGAL-EXHIBITS weights must remain marked illustrative_unvalidated")
     boundary = manifest.get("evidence_boundary", "")
-    if "MODEL-QUANTIZATION" in discovered and "illustrative" not in boundary.lower():
-        die("evidence manifest must identify MODEL-QUANTIZATION as illustrative")
+    for domain in {"MODEL-QUANTIZATION", "LEGAL-EXHIBITS"} & discovered:
+        if domain not in boundary or "illustrative" not in boundary.lower():
+            die(f"evidence manifest must identify {domain} as illustrative")
     print(f"OK: evidence manifest and risk register present")
     print(f"OK: R6: {medium_low} medium/low core facts require hedging in derivative prose")
     print("NOTE: factual truth, prose hedging, source-ingestion completeness, and semantic attribution require human review.")
