@@ -2,6 +2,7 @@ name: qadapt-validate
 
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -12,18 +13,12 @@ jobs:
   validate-test-render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate QADAPT-1 package
-        run: python tools/validate.py
-      - name: Run regression tests
-        run: python -m unittest discover -s tests -v
-      - name: Render Markdown artifacts
-        run: python render.py --out build
+      - name: Full local-equivalent pipeline
+        run: make all
       - name: Generate scoped cross-domain brief
         run: python veilpool_qadapt.py --scope CROSS-DOMAIN > build/cross-domain-brief.md
       - name: Upload rendered artifacts
