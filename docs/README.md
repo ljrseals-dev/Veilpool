@@ -4,6 +4,7 @@
 | --- | --- |
 | [Adapter specification](adapter-spec.md) | Normative rules, schema contract, and conformance boundaries |
 | [Domain registration](../domains/README.md) | Registering and maintaining domain seeds |
+| [Legal exhibit weighting](legal-exhibit-weighting.md) | Illustrative evidence-quality rubric, legal gates, and model-training limits |
 | [Threat model](../threat-model.md) | Separate MPC-ZKP and PQC threat models |
 | [Integration architecture](../integration-architecture.md) | Proposed governance bridge; not deployed integration |
 | [Evidence manifest](../evidence-manifest.json) | Provenance and verification status |
