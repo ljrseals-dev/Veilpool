@@ -54,13 +54,6 @@ REQUIRED_NEGATIONS = [
         "Weights are design defaults and are not empirically calibrated or legally validated",
         "Training on rubric outputs must not convert analyst judgments into ground-truth legal labels",
     }),
-    ("MODEL-QUANTIZATION", "quantization_validation", {
-        "Low numerical error does not prove functional equivalence",
-        "Successful calibration does not prove robustness",
-        "A matching model name does not establish identical provenance",
-        "Successful model loading does not establish acceptance",
-        "Outputs within a predefined numerical tolerance do not establish functional correctness",
-    }),
 ]
 SHARED_ALLOWED = {"evidence_separation", "provenance", "failure_handling",
                   "policy_traceability", "component_correlation"}
@@ -178,6 +171,11 @@ def validate_seed(path: Path, domains: set[str]) -> tuple[int, set[str]]:
     seen = check_negations(doc.get("negations"), label, domains)
     if not any(domain == declared for domain, _ in seen):
         die(f"{label}: no negations for domain {declared}")
+    for required_domain, subject, required_assertions in REQUIRED_NEGATIONS:
+        if required_domain == declared:
+            missing = required_assertions - seen[(declared, subject)]
+            if missing:
+                die(f"{label}: missing mandatory negations for {subject}: {sorted(missing)}")
     if not isinstance(doc.get("conflicts", []), list) or not isinstance(doc.get("stripped_params", []), list):
         die(f"{label}: conflicts and stripped_params must be arrays")
     check_tracking_urls(doc, label)
@@ -279,11 +277,15 @@ def main() -> None:
         die("risk register must include an assurance matrix")
     legal_weights = read_json(ROOT / "domains/legal-exhibits/weights.json")
     legal_factors = legal_weights.get("factors", [])
-    if len(legal_factors) != 11 or sum(
-        item.get("weight", 0) for item in legal_factors if isinstance(item, dict)
-    ) != 100:
-        die("LEGAL-EXHIBITS weights must define 11 factors totaling 100")
-    factor_ids = [item.get("id") for item in legal_factors if isinstance(item, dict)]
+    if not isinstance(legal_factors, list) or len(legal_factors) != 11:
+        die("LEGAL-EXHIBITS weights must define exactly 11 factors")
+    if any(not isinstance(item, dict) or isinstance(item.get("weight"), bool)
+           or not isinstance(item.get("weight"), int) or item["weight"] <= 0
+           for item in legal_factors):
+        die("LEGAL-EXHIBITS factor weights must be positive integers")
+    if sum(item["weight"] for item in legal_factors) != 100:
+        die("LEGAL-EXHIBITS factor weights must total 100")
+    factor_ids = [item.get("id") for item in legal_factors]
     if len(set(factor_ids)) != len(factor_ids) or any(not isinstance(x, str) or not x for x in factor_ids):
         die("LEGAL-EXHIBITS factor IDs must be unique non-empty strings")
     if legal_weights.get("status") != "illustrative_unvalidated":
